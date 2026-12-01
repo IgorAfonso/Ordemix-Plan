@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+packages/
+.vs/
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+
+# Universal
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.log

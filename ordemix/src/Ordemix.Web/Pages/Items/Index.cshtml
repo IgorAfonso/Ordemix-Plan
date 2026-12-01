@@ -1,0 +1,78 @@
+@page "/items"
+@model Ordemix.Web.Pages.Items.IndexModel
+<h1>Itens</h1>
+@if (Model.Detail is not null)
+{
+    <p role="alert">@Model.Detail</p>
+}
+
+<form method="get">
+    <label>Busca <input type="search" name="term" value="@Model.Term" /></label>
+    <button type="submit">Localizar</button>
+</form>
+
+<h2>Cadastrar</h2>
+<form method="post" asp-page-handler="Create">
+    <label>Código <input name="code" /></label>
+    <label>Nome <input name="name" /></label>
+    <label>Tipo
+        <select name="type">
+            @foreach (var option in Ordemix.Web.Pages.Items.IndexModel.TypeOptions)
+            {
+                <option value="@option.Value">@option.Label</option>
+            }
+        </select>
+    </label>
+    <label>Unidade de medida <input name="unitOfMeasure" /></label>
+    <button type="submit">Cadastrar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Unidade</th>
+            <th>Situação</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Code</td>
+                <td colspan="5">
+                    <form method="post" asp-page-handler="Update">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <input name="name" value="@item.Name" />
+                        <select name="type">
+                            @foreach (var option in Ordemix.Web.Pages.Items.IndexModel.TypeOptions)
+                            {
+                                if (option.Value == item.Type)
+                                {
+                                    <option value="@option.Value" selected>@option.Label</option>
+                                }
+                                else
+                                {
+                                    <option value="@option.Value">@option.Label</option>
+                                }
+                            }
+                        </select>
+                        <input name="unitOfMeasure" value="@item.UnitOfMeasure" />
+                        <span>@(item.IsActive ? "Ativo" : "Inativo")</span>
+                        <button type="submit">Corrigir</button>
+                    </form>
+                    @if (item.IsActive)
+                    {
+                        <form method="post" asp-page-handler="Deactivate">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit">Inativar</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

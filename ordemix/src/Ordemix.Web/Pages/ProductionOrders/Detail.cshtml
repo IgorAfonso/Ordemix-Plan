@@ -1,0 +1,36 @@
+@page "/production-orders/{id:guid}"
+@model Ordemix.Web.Pages.ProductionOrders.DetailModel
+@if (Model.Order is null)
+{
+    <p>Registro não encontrado.</p>
+}
+else
+{
+    var order = Model.Order;
+    <h1>@order.Code</h1>
+    @if (Model.Detail is not null)
+    {
+        <p role="alert">@Model.Detail</p>
+    }
+    <p>Situação: @order.Status</p>
+    <p>Quantidade planejada: @order.PlannedQuantity</p>
+    <p>Quantidade produzida: @order.ProducedQuantity</p>
+    <p>Diferença: @order.Difference</p>
+    <p>Produto: @order.Product.Code — @order.Product.Name</p>
+    <p>Linha: @(order.Line is null ? "Sem linha" : $"{order.Line.Code} — {order.Line.Name}")</p>
+    <h2>Cópia da estrutura</h2>
+    <ul>
+        @foreach (var node in order.Structure)
+        {
+            <li>@node.Code @node.Name @node.Quantity @node.UnitOfMeasure</li>
+        }
+    </ul>
+    <form method="post" asp-page-handler="Release"><button type="submit">Liberar</button></form>
+    <form method="post" asp-page-handler="Produced">
+        <label>Produzido <input name="producedQuantity" value="@order.ProducedQuantity" /></label>
+        <input type="hidden" name="expectedProducedQuantity" value="@order.ProducedQuantity" />
+        <button type="submit">Informar total</button>
+    </form>
+    <form method="post" asp-page-handler="Complete"><button type="submit">Concluir</button></form>
+    <form method="post" asp-page-handler="Cancel"><button type="submit">Cancelar</button></form>
+}

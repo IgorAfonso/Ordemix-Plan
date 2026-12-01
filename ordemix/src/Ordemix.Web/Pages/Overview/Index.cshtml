@@ -1,0 +1,18 @@
+@page "/overview"
+@model Ordemix.Web.Pages.Overview.IndexModel
+<h1>Indicadores</h1>
+@if (Model.Overview is not null)
+{
+    var overview = Model.Overview;
+    <ul>
+        <li>Rascunho: @overview.DraftCount</li>
+        <li>Liberada: @overview.ReleasedCount</li>
+        <li>Em produção: @overview.InProductionCount</li>
+        <li>Concluída: @overview.CompletedCount</li>
+        <li>Cancelada: @overview.CancelledCount</li>
+        <li>Em aberto: @overview.OpenCount</li>
+        <li>Planejado: @overview.PlannedQuantity</li>
+        <li>Produzido: @overview.ProducedQuantity</li>
+        <li>Diferença: @overview.Difference</li>
+    </ul>
+}

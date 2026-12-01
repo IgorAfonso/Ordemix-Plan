@@ -1,0 +1,36 @@
+@page "/production-orders"
+@model Ordemix.Web.Pages.ProductionOrders.IndexModel
+<h1>Ordens de fabricação</h1>
+@if (Model.Detail is not null)
+{
+    <p role="alert">@Model.Detail</p>
+}
+<form method="get">
+    <label>Busca <input type="search" name="term" value="@Model.Term" /></label>
+    <button type="submit">Localizar</button>
+</form>
+<h2>Nova ordem</h2>
+<form method="post" asp-page-handler="Create">
+    <label>Produto <input name="itemId" /></label>
+    <label>Quantidade planejada <input name="plannedQuantity" /></label>
+    <label>Linha <input name="productionLineId" /></label>
+    <button type="submit">Criar</button>
+</form>
+<table>
+    <thead>
+        <tr><th>Código</th><th>Produto</th><th>Situação</th><th>Planejado</th><th>Produzido</th><th>Diferença</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td><a href="/production-orders/@order.Id">@order.Code</a></td>
+                <td>@order.Product.Name</td>
+                <td>@order.Status</td>
+                <td>@order.PlannedQuantity</td>
+                <td>@order.ProducedQuantity</td>
+                <td>@order.Difference</td>
+            </tr>
+        }
+    </tbody>
+</table>

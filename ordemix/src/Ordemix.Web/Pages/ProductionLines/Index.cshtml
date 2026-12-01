@@ -1,0 +1,32 @@
+@page "/production-lines"
+@model Ordemix.Web.Pages.ProductionLines.IndexModel
+<h1>Linhas e recursos</h1>
+@if (Model.Detail is not null)
+{
+    <p role="alert">@Model.Detail</p>
+}
+<h2>Linhas</h2>
+<form method="post" asp-page-handler="Line">
+    <label>Código <input name="code" /></label>
+    <label>Nome <input name="name" /></label>
+    <button type="submit">Cadastrar linha</button>
+</form>
+<ul>
+    @foreach (var line in Model.Lines)
+    {
+        <li>@line.Code — @line.Name @(line.IsActive ? "Ativa" : "Inativa")</li>
+    }
+</ul>
+<h2>Recursos</h2>
+<form method="post" asp-page-handler="Resource">
+    <label>Linha <input name="productionLineId" /></label>
+    <label>Código <input name="code" /></label>
+    <label>Nome <input name="name" /></label>
+    <button type="submit">Cadastrar recurso</button>
+</form>
+<ul>
+    @foreach (var resource in Model.Resources)
+    {
+        <li>@resource.Code — @resource.Name @(resource.IsActive ? "Ativo" : "Inativo")</li>
+    }
+</ul>

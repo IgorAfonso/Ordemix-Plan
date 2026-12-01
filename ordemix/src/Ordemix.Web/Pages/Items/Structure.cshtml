@@ -1,0 +1,36 @@
+@page "/items/{id:guid}/structure"
+@model Ordemix.Web.Pages.Items.StructureModel
+<h1>Estrutura</h1>
+@if (Model.Detail is not null)
+{
+    <p role="alert">@Model.Detail</p>
+}
+@if (Model.Root is not null)
+{
+    <p>@Model.Root.Code — @Model.Root.Name</p>
+    <ul>
+        @foreach (var component in Model.Root.Components)
+        {
+            <li>
+                @component.Code @component.Name @component.Quantity @component.UnitOfMeasure
+            </li>
+        }
+    </ul>
+}
+<h2>Incluir</h2>
+<form method="post" asp-page-handler="Add">
+    <label>Componente <input name="componentItemId" /></label>
+    <label>Quantidade <input name="quantity" /></label>
+    <button type="submit">Incluir</button>
+</form>
+<h2>Quantidade</h2>
+<form method="post" asp-page-handler="Quantity">
+    <label>Componente <input name="componentItemId" /></label>
+    <label>Quantidade <input name="quantity" /></label>
+    <button type="submit">Alterar quantidade</button>
+</form>
+<h2>Remover</h2>
+<form method="post" asp-page-handler="Remove">
+    <label>Componente <input name="componentItemId" /></label>
+    <button type="submit">Remover</button>
+</form>

@@ -1,0 +1,18 @@
+@page "/sign-in"
+@model Ordemix.Web.Pages.SignInModel
+<h1>Entrar</h1>
+<form method="post">
+    <div>
+        <label asp-for="Email">E-mail</label>
+        <input asp-for="Email" autocomplete="username" />
+    </div>
+    <div>
+        <label asp-for="Password">Senha</label>
+        <input asp-for="Password" type="password" autocomplete="current-password" />
+    </div>
+    <button type="submit">Entrar</button>
+</form>
+@if (Model.Detail is not null)
+{
+    <p role="alert">@Model.Detail</p>
+}
